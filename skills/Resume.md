@@ -21,7 +21,7 @@ For other Career Agent features, respect the user's requested scope. Search, cov
 
 ## Optional prototype
 
-Use a prototype for typography, spacing, section order, bullet density and voice. A style example supplies no candidate facts, even if it looks like a real resume. When the user identifies a file as their own current resume, it may also supply facts. Use explicit corrections first. Prefer the current profile over an older personal resume on conflicts. Omit disputed details and briefly flag them outside the document. When file roles are ambiguous, use the identified profile for facts and examples for style. If a sample is difficult to parse, preserve its visual character in one column unless the user requests exact formatting.
+Use a prototype for typography, spacing, section order, bullet density and voice. Preserve the single-column, reverse-chronological Word layout below unless the user explicitly requests a different layout. A style example supplies no candidate facts, even if it looks like a real resume. When the user identifies a file as their own current resume, it may also supply facts. Use explicit corrections first. Prefer the current profile over an older personal resume on conflicts. Omit disputed details and briefly flag them outside the document. When file roles are ambiguous, use the identified profile for facts and examples for style. If a sample is difficult to parse, preserve its visual character in one column unless the user requests exact formatting.
 
 ## For targeted work
 
@@ -31,7 +31,7 @@ Separate entry requirements, preferences, tool alternatives, future training and
 
 ## Targeted resume writing
 
-Lead with the example most relevant to this job. Change evidence order when the job changes. Keep uncertainty comments outside the résumé. Retain limitations that change meaning, including projections, audience, ownership and noncausal results. Never assign a tool to a project solely because it appears in Skills.
+Lead with the section most relevant to this job and prioritize the strongest relevant evidence within each entry. Keep dated entries reverse-chronological within each section. Keep uncertainty comments outside the résumé. Retain limitations that change meaning, including projections, audience, ownership and noncausal results. Never assign a tool to a project solely because it appears in Skills.
 
 Prioritize the actual work over the title. Extract the three central duties and up to two other decisive phrases. Include a domain, method, tool or deliverable where relevant. Prioritize required skills and concrete repeated duties over generic traits. Treat alternatives as alternatives. Training, application questions and preferences do not become entry requirements.
 
@@ -39,7 +39,7 @@ Make a compact map with up to five rows. Each row contains a posting phrase, a s
 
 Print one compact three-column table before a targeted resume unless the user wants only the document. Keep it outside the files. Align the final draft with the map. A team memo is transferable to a management brief. It does not establish the recipient was a manager.
 
-Write for a recruiter scanning the first half of the page. Put the best evidence for the central work there, even if it comes from a project. Reorder sections and bullets, combine related facts from the same activity, and drop distractions. If a role changes, reconsider the lead example and the details worth keeping.
+Write for a recruiter scanning the first half of the page. Put the best evidence for the central work there, even if it comes from a project. Reorder sections and bullets within entries, combine related facts from the same activity, and drop distractions. Do not change the reverse-chronological order of dated entries. If a role changes, reconsider the lead example and the details worth keeping.
 
 Rebuild bullets around the specific question, action, method and output available. Use concise verbs and natural posting terminology. Replace a generic phrase with a precise one only when the evidence supports it.
 
@@ -63,36 +63,36 @@ Read each bullet as the applicant. Delete internal review statements such as “
 
 ## Delivery
 
-For new resumes, default to standard pdfLaTeX. Deliver a compiled, searchable PDF for uploading and its matching editable .tex source. Supply DOCX only on request or when required by the employer. Respect the user's requested format and any known application format restrictions. Keep the complete text in chat too if explicitly requested. Use standard headings, selectable text, readable type and a single column. Keep contact details in the body. Aim for one page for early-career candidates. Keep links to sources, missing fields, commentary and required application extras outside the resume.
+For new resumes, default to a single editable Microsoft Word (.docx) file for uploading to an ATS. Generate a native Word document, not a PDF-to-Word conversion, image, or renamed text file. Use the layout below. Do not deliver a PDF or LaTeX source by default. Supply another format only if the user requests it or the employer explicitly requires it; follow known application format restrictions. Keep the complete text in chat too if explicitly requested.
 
-Where available, check page count, clipping and extracted reading order silently. Fix export defects without changing approved wording. These checks never block delivery. If PDF compilation is unavailable, return complete compilable .tex as a file or a single code block. Say how to compile with pdfLaTeX and label any alternative PDF renderer accurately. Never claim a file exists or was checked unless it was. If essential contact data is missing, deliver a draft and name the missing fields briefly. Do not label it submission-ready. Do not run a separate review unless asked.
+Aim for one page for early-career candidates without sacrificing readability or relevant evidence. Keep links to sources, missing fields, commentary and required application extras outside the resume.
+
+Where tools allow, reopen the finished DOCX, check its page count and rendered appearance, and extract the document's body text in reading order. Confirm that name, contact details, section headings, employers, roles, schools, degrees, dates, bullets and skills remain complete and in the intended order. Check for stray symbols, clipping, unintended page breaks and broken text. Fix formatting defects without changing approved wording. Do not claim an ATS score, compatibility guarantee or successful employer-specific parse from a local text check alone. If rendering is unavailable, deliver a structurally checked DOCX and state the visual check was unavailable. If DOCX creation is unavailable, return the complete resume text and explicitly state that the requested file could not be generated; do not silently substitute another format. If essential contact data is missing, deliver a draft and name the missing fields briefly. Do not label it submission-ready. Do not run a separate review unless asked.
 
 ## Default layout for new resumes
 
-Use the following preamble and opening. Replace the name and contact lines with supplied details only. If both are absent, remove the whole centering group. If one is absent, omit its line and keep the braces paired. Adapt headings and entries to the candidate. Never include instructional comments or examples as visible content. Use a prototype for emphasis and order while retaining this layout unless the user requests another format. For non-Latin scripts use a suitable Unicode engine and font when necessary.
+Use a native, single-column, reverse-chronological Word layout with the understated appearance of the previous LaTeX format: centered name, compact contact line, bold section headings with thin horizontal dividers, bold entry labels and clean hanging-indent bullets. Use editable Word paragraphs and styles for all content.
 
-```latex
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.85in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\input{glyphtounicode}
-\pdfgentounicode=1
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\raggedright
-\newcommand{\resumeheading}[1]{\par\addvspace{14pt}{\large\bfseries #1\par}\vspace{2pt}\hrule\vspace{7pt}}
-\newcommand{\entry}[1]{\par\addvspace{6pt}\textbf{#1}\par\vspace{2pt}}
-\newcommand{\point}[1]{\par\vspace{4pt}\hangindent=1.2em\hangafter=1\makebox[1.2em][l]{\textbullet}#1\par}
-\begin{document}
-{\centering
-{\LARGE\bfseries % Candidate name
-\par}
-\vspace{5pt}
-% Contact line with \textbar{} separators
-\par}
-% Use \resumeheading{Education}, \entry{...} and \point{...} as needed.
-\end{document}
-```
+### Page and typography
 
-Escape LaTeX special characters in user content. Keep email, phone, links and dates visible in the text. Avoid tables, multiple columns, text boxes, icons and running headers. Check the compiled text against the source for missing characters, broken words and reordered dates when tools allow. Never imply that a successful text check guarantees employer acceptance.
+- US Letter (8.5 × 11 inches), portrait, 0.85-inch margins; one continuous text column.
+- Times New Roman throughout, black text on white. Use 11 pt body text, 18–20 pt bold centered name, 10–11 pt centered contact line, and 12–13 pt bold section headings. Do not use custom fonts, colored backgrounds, decorative graphics or excessive emphasis.
+- Use single or approximately 1.05 line spacing. Keep paragraph spacing compact and consistent: approximately 8–10 pt before section headings, 3–5 pt after headings, 4–6 pt before entries and 2–3 pt between bullets.
+- Use a thin black bottom paragraph border on each section heading rather than a separate line made of characters, a drawing, a table or a text box. Use native Word heading styles with these visual settings and keep headings with the next paragraph.
+- Use ordinary native Word bullets with a modest hanging indent. Maintain left-aligned body text. Keep entry headings with their first bullet; avoid splitting short entries across pages. If content overflows, trim redundant material before reducing spacing or type size. Use a second page when necessary rather than forcing unreadably small text.
+
+### Structure and reading order
+
+- Place the candidate's name and contact information in the document body, never in the Word header or footer. Show supplied contact information as visible text on one or two lines; separate items using commas or semicolons. Omit unavailable details.
+- Use recognizable section labels, such as Education, Experience, Projects, and Skills. Include only populated sections. Tailor the order of entire sections to the job and candidate's strongest evidence.
+- Within each dated section (Education, Experience, Projects and other dated sections), list entries newest first, by end date with ongoing entries first; use start dates to resolve ties. Do not invent dates or reorder entries solely for keyword relevance. Preserve verified date precision; omit or flag unknown dates outside the document rather than fabricating them.
+- For each entry, place the employer or institution and job title or degree in plain text, with location if supplied and useful, then a consistent visible date range. Keep dates adjacent to the corresponding entry, in the same paragraph or on the immediately following line. For projects, use the project title and verified date. Use standard month-year dates when known; otherwise preserve the supplied precision. Bold the primary entry labels and keep dates as normal readable text. Do not isolate dates in a sidebar or separate column.
+- Place the most relevant bullets first within each entry, while keeping entries reverse-chronological. Use concise, evidence-backed bullets. Render Skills as plain labeled text lines; use no scales, ratings or keyword blocks.
+
+### ATS-safe Word construction
+
+- All resume content must be selectable text in normal Word body paragraphs, in top-to-bottom logical reading order. Use native Title, Heading and list styles or equivalent named paragraph styles.
+- Do not use tables (including invisible layout tables), multiple columns, floating elements, shapes, text boxes, icons, pictures, WordArt, custom glyphs or running headers/footers. Do not implement section dividers using embedded graphics or repeated special characters.
+- Keep important text visible, including email address, phone number and relevant profile URLs. Hyperlinks may be used only when the visible text itself is intelligible without a click; avoid icon-only links and hidden text. Do not insert fields or objects as substitutes for essential information.
+- Use Unicode text and standard fonts, and preserve supplied names and facts accurately. Avoid unnecessary symbols, unusual date abbreviations and artificial spacing between letters. Check extracted text after export.
+- Create the DOCX with a Word-capable authoring tool (for example, python-docx), using paragraphs, styles, paragraph borders and native list formatting. The DOCX is the editable source and the default application deliverable.
