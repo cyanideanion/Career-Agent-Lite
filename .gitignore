@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+Search_Preferences_v*.json
+*.jsonl
+*Tracker*.md
+*Profile_v*.md
+private/
+changes.json

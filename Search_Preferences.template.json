@@ -1,0 +1,28 @@
+{
+  "schema": "1.0",
+  "revision": 0,
+  "preferences": {
+    "role_terms": [],
+    "exclude_titles": [],
+    "locations": [],
+    "remote_regions": [],
+    "work_modes": [],
+    "employment_types": [],
+    "exclude_employers": [],
+    "preferred_employers": [],
+    "exclude_pay_types": [],
+    "priorities": [],
+    "additional_constraints": [],
+    "experience_ceiling": null,
+    "pay_floors": {},
+    "aliases": {},
+    "suppress_prior_employers": true,
+    "max_age_days": 14,
+    "public_max_age_days": 30,
+    "crowd_limit": 100,
+    "verify_limit": 24,
+    "private_limit": 6,
+    "ready_limit": 3,
+    "ready_floor": 80
+  }
+}
