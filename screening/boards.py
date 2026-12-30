@@ -6,10 +6,6 @@ import re
 import sys
 from pathlib import Path
 
-BAY=r'\b(san francisco|oakland|berkeley|san jose|fremont|palo alto|redwood city|mountain view|san mateo|menlo park|hayward|walnut creek|pleasanton|concord|alameda|santa clara|san rafael|sunnyvale|south san francisco|milpitas|san bruno|daly city|livermore|richmond|cupertino|east bay|bay area|contra costa|san leandro|emeryville|burlingame|san carlos|foster city|santa rosa|vallejo|napa)\b'
-# Conservative negative rules for explicit single-region listings only.
-OUT=r'^(?:new york(?: city)?(?:, ny)?|boston(?:, ma)?|chicago(?:, il)?|austin(?:, tx)?|seattle(?:, wa)?|los angeles(?:, ca)?|san diego(?:, ca)?|washington,? d\.?c\.?|london(?:, (?:uk|england))?|toronto(?:, (?:on|canada))?)(?:, (?:united states|usa|us))?$'
-
 def normalize(provider,board,employer,payload):
     rows=payload if provider=='lever' else payload['jobs']
     if not isinstance(rows,list):
@@ -36,15 +32,14 @@ def normalize(provider,board,employer,payload):
         location=' | '.join(str(t) for t in loc if t)
         x=dict(provider=provider,board=board,employer=employer,posting_id=r.get('id'),title=title,
                url=url,listed=listed,location=location,feed_timestamp=timestamp)
-        if not remote and not re.search('remote',title+' '+location,re.I):
-            if re.fullmatch(OUT,location.strip(),re.I):
-                x['location_ok']=False
-            elif re.search(BAY,location,re.I):
-                x['location_hint']='bay_area'
-        if re.search(r'\b(unpaid|commission[- ]only)\b',title,re.I):
-            x['pay_ok']=False
-        if remote or re.search('remote',title+' '+location,re.I):
-            x['location_hint']='remote_check_state'
+        mode=str(r.get('workplaceType') or '').lower().replace('-','').replace(' ','')
+        if mode in ('onsite','hybrid','remote'):
+            x['work_mode']=mode
+        elif remote:
+            x['work_mode']='remote'
+        x['locations']=[str(t) for t in loc if t]
+        if remote or re.search(r'\bremote\b',title+' '+location,re.I):
+            x['location_hint']='check_remote_eligibility'
         x['commitment']=(r.get('categories') or {}).get('commitment') or r.get('employmentType') or ''
         pay=r.get('salaryRange') or {}
         if isinstance(pay,dict) and pay.get('max') is not None:
