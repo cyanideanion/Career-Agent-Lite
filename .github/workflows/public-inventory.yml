@@ -1,0 +1,40 @@
+name: Public job inventory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5,17 * * *'
+  push:
+    paths:
+      - 'public_feed/build.py'
+      - '.github/workflows/public-inventory.yml'
+    branches: [main, inventory-pilot]
+permissions:
+  contents: write
+concurrency:
+  group: public-job-inventory
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect public metadata
+        run: python3 public_feed/build.py
+      - name: Publish one atomic snapshot to job-inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/jobs.index"
+          git read-tree --empty
+          git add -f -- inventory/manifest.json inventory/greenhouse-stripe.jsonl inventory/ashby-crusoe.jsonl inventory/lever-hive.jsonl
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/job-inventory >/dev/null; then
+            git fetch --depth=1 origin refs/heads/job-inventory
+            git show FETCH_HEAD:inventory/manifest.json >/dev/null
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Refresh public ATS pilot")
+          git push origin "$commit:refs/heads/job-inventory"
