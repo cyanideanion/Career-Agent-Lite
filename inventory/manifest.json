@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "collected_utc": "2027-01-02T03:46:49.822775+00:00",
+  "collected_utc": "2027-01-02T03:47:05.009939+00:00",
   "boards": [
     {
       "employer": "Stripe",
       "path": "inventory/greenhouse-stripe.jsonl",
       "raw": 716,
       "records": 716,
-      "sha256": "5532caf49b2c78518da066691718944c0f39f3e44293fa598cb7a4005eaa2f03"
+      "sha256": "e2ce9bf4bd40512d16920d2302403236649f3c9f2c01defba3c3d48f123415ee"
     },
     {
       "employer": "Crusoe",
       "path": "inventory/ashby-crusoe.jsonl",
       "raw": 238,
       "records": 238,
-      "sha256": "b19e73f3a2c079425819cc39405b514e40fae3d9676530223ce8b28e05651a97"
+      "sha256": "c1ae3facf7f5840116eaba6a2b9024c27ef88a6bb07f9cdffdc99e3b6ce9ab1c"
     },
     {
       "employer": "Deploy",
       "path": "inventory/lever-hive.jsonl",
       "raw": 76,
       "records": 76,
-      "sha256": "e4056d2aa0e8bae7a75e738021beea61548cea0d81b193a094995ea20e5a5ac4"
+      "sha256": "bd97049ddd755bccd616dce023ea00fba5a464402eb3d20e2b730e30ac7334eb"
     }
   ]
 }
