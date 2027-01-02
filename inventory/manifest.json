@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "collected_utc": "2027-01-01T05:37:29.465987+00:00",
+  "collected_utc": "2027-01-02T03:46:49.822775+00:00",
   "boards": [
     {
       "employer": "Stripe",
       "path": "inventory/greenhouse-stripe.jsonl",
-      "raw": 717,
-      "records": 717,
-      "sha256": "1ddae582cd3d5ba360124677b652b25f4f5277cf2d3a3e3367a7d36b51f40fb9"
+      "raw": 716,
+      "records": 716,
+      "sha256": "5532caf49b2c78518da066691718944c0f39f3e44293fa598cb7a4005eaa2f03"
     },
     {
       "employer": "Crusoe",
