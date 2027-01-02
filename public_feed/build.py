@@ -4,6 +4,7 @@ import hashlib
 import json
 import pathlib
 import re
+from signals import extract
 import urllib.request
 from urllib.parse import urlsplit,parse_qsl,urlencode,urlunsplit
 
@@ -59,6 +60,7 @@ def collect(provider, slug, employer):
         places = [loc,cats.get("location"),*(cats.get("allLocations") or []),*(r.get("secondaryLocations") or [])]
         x=result.setdefault(pid,dict(provider=provider,board=slug,employer=employer,
                                     posting_id=pid,title=title,url=url,locations=[]))
+        x.update(extract(r))
         for place in places:
             if isinstance(place,dict):
                 place=place.get("location")
