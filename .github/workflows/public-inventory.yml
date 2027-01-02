@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'public_feed/build.py'
+      - 'public_feed/signals.py'
       - '.github/workflows/public-inventory.yml'
     branches: [main, inventory-pilot]
 permissions:
